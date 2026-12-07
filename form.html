@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form</title>
+  </head>
+  <body>
+    <h2>Registration Form</h2>
+    <form>
+      <div>
+        <label for="fullname">FullName:</label>
+        <input type="text" id="fullname" placeholder="Enter Your FullName" />
+      </div>
+      <br />
+      <br />
+      <div>
+        <label for="email">Email:</label>
+        <input type="text" id="email" placeholder="Enter Your Email" />
+      </div>
+
+      <br />
+      <br />
+      <div>
+        <label for="password">Password:</label>
+        <input type="text" id="password" placeholder="Enter Your Password" />
+      </div>
+      <br />
+      <br />
+      <div>
+        <label for="dob">Date Of Birth</label>
+        <input type="date" id="dob" />
+      </div>
+      <br />
+      <br />
+      <div>
+        <label for="photo">Photo</label>
+        <input type="file" id="photo" />
+      </div>
+      <br />
+      <br />
+      <div>
+        <label for="gender">Gender</label>
+        <input type="radio" name="gender" id="gender" value="Male" />Male
+        <input type="radio" id="gender" name="gender" value="Female" />Female
+      </div>
+      <br />
+      <br />
+      <div>
+        <label for="religion">Religion</label>
+        <input type="radio" name="religion" value="Muslim" />Muslim
+        <input type="radio" name="religion" value="Hindu" />Hindu
+        <input type="radio" name="religion" value="Buddhist" />Buddhist
+      </div>
+      <br /><br />
+
+      <div>
+        <label for="department">Department</label>
+        <select name="department" id="department">
+          <option value="cse">CSE</option>
+          <option value="eee">EEE</option>
+          <option value="civil">Civil</option>
+        </select>
+      </div>
+    </form>
+  </body>
+</html>
