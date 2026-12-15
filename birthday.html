@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Card for Faiza</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fceaf0;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    width: 350px;
+    max-width: 90%;
+    background: #fff;
+    border-radius: 25px;
+    padding: 35px 22px;
+    text-align: center;
+    box-shadow: 0 10px 35px #d99ab455;
+    border: 2px solid #f8d5e1;
+}
+
+.top {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #d86e96;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #e88bad;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d96c91;
+    transform: scale(1.05);
+}
+
+#inside {
+    display: none;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.doll {
+    font-size: 95px;
+    margin: 20px 0;
+    animation: wave 1s infinite alternate;
+}
+
+@keyframes wave {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(8deg); }
+}
+
+.message {
+    color: #d86e96;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+p {
+    color: #888;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.hearts {
+    font-size: 25px;
+    margin-top: 20px;
+    animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+    to { transform: translateY(-8px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="top">🎀 💌 🎀</div>
+
+    <h1>A Special Day!</h1>
+
+    <div class="subtitle">
+        A little surprise made with love ❤️
+    </div>
+
+    <button id="openBtn" onclick="openCard()">
+        Open Your Birthday Card 💗
+    </button>
+
+    <div id="inside">
+
+        <div class="doll">🥳</div>
+
+        <h1>Happy Birthday, Faiza!</h1>
+
+        <div class="message">
+            Wishing you all the happiness! 🌸
+        </div>
+
+        <p>
+            May your days be filled with laughter,
+            your heart with peace and your life
+            with beautiful memories.
+            <br><br>
+            May Allah bless you with endless
+            happiness, success and love.
+            <br><br>
+            Keep smiling and shining!
+        </p>
+
+        <div class="hearts">
+            💗 🌷 🎂 🌷 💗
+        </div>
+
+        <p style="margin-top:15px;">
+            Lots of love, always and forever.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+function openCard() {
+    document.getElementById("inside").style.display = "block";
+    document.getElementById("openBtn").style.display = "none";
+}
+</script>
+
+</body>
+</html>
+
