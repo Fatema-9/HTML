@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe For You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #080c20;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 110%, #263f78 0%, transparent 55%),
+      radial-gradient(circle at 20% 20%, #202e59 0%, transparent 35%),
+      #080c20;
+}
+
+.star {
+    position: absolute;
+    color: #fff4ce;
+    animation: twinkle 2s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    z-index: 2;
+}
+
+.screen.active {
+    display: flex;
+    animation: enter .7s ease;
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+    width: min(480px, 92vw);
+}
+
+.eyebrow {
+    color: #aebfe9;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 64px);
+    line-height: 1.12;
+    color: #fffaf0;
+    margin-bottom: 17px;
+}
+
+h2 {
+    color: #fff4e9;
+    font-size: clamp(28px, 6vw, 40px);
+    margin-bottom: 15px;
+}
+
+p {
+    color: #c5cee8;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+button {
+    font-family: 'DM Sans', sans-serif;
+    border: 1px solid #a9bde7;
+    background: linear-gradient(135deg, #dce9ff, #a8c4f1);
+    color: #18274c;
+    padding: 14px 30px;
+    border-radius: 40px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 27px;
+    box-shadow: 0 0 25px #9bbcff44;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 35px #b5ccff88;
+}
+
+.heart {
+    font-size: 70px;
+    display: block;
+    margin-bottom: 22px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.16); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+.envelope {
+    font-size: 105px;
+    cursor: pointer;
+    display: inline-block;
+    animation: float 2s infinite ease-in-out;
+    filter: drop-shadow(0 0 22px #a6c6ff55);
+}
+
+@keyframes float {
+    50% { transform: translateY(-13px) rotate(3deg); }
+}
+
+.paper {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(207,222,255,.25);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 30px 25px;
+    box-shadow: 0 0 45px #708dc322;
+}
+
+.paper p {
+    font-size: 15px;
+}
+
+.gift {
+    font-size: 110px;
+    cursor: pointer;
+    display: inline-block;
+    animation: float 2s infinite ease-in-out;
+}
+
+.gift:hover {
+    transform: scale(1.15) rotate(8deg);
+}
+
+.bear {
+    font-size: 90px;
+    display: block;
+    margin-bottom: 15px;
+    animation: float 2s infinite;
+}
+
+.progress {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.progress span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #47577b;
+}
+
+.progress span.done {
+    background: #c5d9ff;
+    box-shadow: 0 0 10px #b7d1ff;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.piece {
+    position: absolute;
+    top: -15px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #8396c2;
+    margin-top: 25px;
+}
+
+@media(max-height: 650px) {
+    .content { transform: scale(.88); }
+    .paper { padding: 20px; }
+    .heart { font-size: 50px; }
+    .envelope, .gift { font-size: 75px; }
+    button { margin-top: 15px; }
+}
+
+@media(max-width: 380px) {
+    p { font-size: 13px; }
+    .paper { padding: 22px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<div id="confetti"></div>
+
+<!-- Screen 1 -->
+
+<section class="screen active" id="s1">
+    <div class="content">
+        <div class="eyebrow">✦ A LITTLE SOMETHING FOR YOU ✦</div>
+
+        <span class="heart">💙</span>
+
+        <h1>A Little Universe<br>Made Just for You</h1>
+
+        <p>
+            Somewhere between all the stars,
+            there is a little surprise waiting for you.
+        </p>
+
+        <button onclick="go(2)">Discover your surprise →</button>
+
+        <div class="footer">MADE WITH LOVE ♡</div>
+    </div>
+</section>
+
+<!-- Screen 2 -->
+
+<section class="screen" id="s2">
+    <div class="content">
+        <div class="eyebrow">✉ A SECRET MESSAGE</div>
+
+        <h2>Someone has a letter for you...</h2>
+
+        <div class="envelope" onclick="go(3)">💌</div>
+
+        <p>Tap the letter to open it.</p>
+    </div>
+</section>
+
+<!-- Screen 3 -->
+
+<section class="screen" id="s3">
+    <div class="content">
+        <div class="eyebrow">A LETTER FROM THE HEART</div>
+
+        <div class="paper">
+            <div style="font-size:35px;margin-bottom:12px;">♡</div>
+
+            <h2>Hey, Ali!</h2>
+
+            <p>
+                I don't know how to put into words how special
+                some people are. But today, I just want to remind
+                you that your existence makes this world a little
+                brighter.
+                <br><br>
+                You deserve happiness that stays, peace that heals,
+                and beautiful moments that become unforgettable
+                memories.
+                <br><br>
+                And yes, today is your day. So enjoy every little
+                moment. You deserve it. ♡
+            </p>
+        </div>
+
+        <button onclick="go(4)">There's more for you →</button>
+    </div>
+</section>
+
+<!-- Screen 4 -->
+
+<section class="screen" id="s4">
+    <div class="content">
+        <div class="eyebrow">✦ A LITTLE PRESENT ✦</div>
+
+        <h2>Wait... There's a gift!</h2>
+
+        <div class="gift" onclick="go(5)">🎁</div>
+
+        <p>Tap the gift. I promise it's worth it!</p>
+    </div>
+</section>
+
+<!-- Screen 5 -->
+
+<section class="screen" id="s5">
+    <div class="content">
+        <div class="eyebrow">THREE LITTLE WISHES</div>
+
+        <span class="bear" id="bear">🧸</span>
+
+        <h2 id="wishTitle">A Beautiful Life</h2>
+
+        <div class="paper">
+            <p id="wishText">
+                May your life always be filled with
+                happiness, peace, and countless reasons to smile.
+            </p>
+        </div>
+
+        <div class="progress" id="progress">
+            <span class="done"></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <button id="wishButton" onclick="nextWish()">Next wish →</button>
+    </div>
+</section>
+
+<!-- Screen 6 -->
+
+<section class="screen" id="s6">
+    <div class="content">
+        <div class="eyebrow">ONE LAST THING ♡</div>
+
+        <span class="heart">🌙</span>
+
+        <h1>Stay a Beautiful Human.</h1>
+
+        <p>
+            Always stay honest, kind, and humble.
+            Choose kindness over pride, humanity over selfishness,
+            and never lose the goodness in your heart.
+            <br><br>
+            May Allah guide your steps, protect you,
+            and bless every beautiful dream you carry.
+        </p>
+
+        <button onclick="celebrate()">Make a Wish ✨</button>
+    </div>
+</section>
+
+<!-- Final Screen -->
+
+<section class="screen" id="s7">
+    <div class="content">
+        <div class="eyebrow">THE UNIVERSE IS CELEBRATING YOU</div>
+
+        <span class="heart">🎂</span>
+
+        <h1>HAPPY<br>BIRTHDAY, ALI! 🎉</h1>
+
+        <p>
+            Another year. Another chapter.
+            A thousand new possibilities.
+            <br><br>
+            Keep smiling. Keep growing.
+            And never forget how wonderful it is
+            to be you. ♡
+        </p>
+
+        <div class="footer">YOU DESERVE ALL THE GOOD THINGS ✨</div>
+
+        <button onclick="restart()">Experience Again ↻</button>
+    </div>
+</section>
+
+<script>
+
+// Create the stars
+
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.innerText = Math.random() > .5 ? "✦" : "·";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (Math.random() * 13 + 5) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    sky.appendChild(star);
+}
+
+// Change screens
+
+function go(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("s" + number).classList.add("active");
+}
+
+// Birthday wishes
+
+const wishes = [
+    {
+        emoji: "🧸",
+        title: "A Beautiful Life",
+        text: "May your life always be filled with happiness, peace, and countless reasons to smile."
+    },
+    {
+        emoji: "🌸",
+        title: "Keep Growing",
+        text: "May you become a better person every day. Keep learning, keep growing, and never stop chasing your dreams."
+    },
+    {
+        emoji: "💙",
+        title: "A Beautiful Heart",
+        text: "Always stay honest, kind, and humble. May you never lose the goodness that makes you who you are."
+    }
+];
+
+let wishIndex = 0;
+
+function nextWish() {
+    wishIndex++;
+
+    if (wishIndex >= wishes.length) {
+        go(6);
+        return;
+    }
+
+    const wish = wishes[wishIndex];
+
+    document.getElementById("bear").innerText = wish.emoji;
+    document.getElementById("wishTitle").innerText = wish.title;
+    document.getElementById("wishText").innerText = wish.text;
+
+    document.querySelectorAll("#progress span").forEach((dot, i) => {
+        dot.classList.toggle("done", i <= wishIndex);
+    });
+
+    document.getElementById("wishButton").innerText =
+        wishIndex === 2 ? "One final surprise →" : "Next wish →";
+}
+
+// Celebration
+
+function celebrate() {
+    go(7);
+
+    const box = document.getElementById("confetti");
+    const colors = ["#fff0b5", "#a9c8ff", "#ffffff", "#d9b8ff", "#ffb9cf"];
+
+    for (let i = 0; i < 130; i++) {
+        const piece = document.createElement("span");
+
+        piece.className = "piece";
+        piece.innerText = ["✦", "♡", "✧", "•", "🎉"][Math.floor(Math.random() * 5)];
+
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.fontSize = (Math.random() * 15 + 8) + "px";
+        piece.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        piece.style.animationDelay = Math.random() * 2 + "s";
+
+        box.appendChild(piece);
+    }
+
+    setTimeout(() => {
+        box.innerHTML = "";
+    }, 8000);
+}
+
+// Start again
+
+function restart() {
+    wishIndex = 0;
+
+    document.getElementById("bear").innerText = wishes[0].emoji;
+    document.getElementById("wishTitle").innerText = wishes[0].title;
+    document.getElementById("wishText").innerText = wishes[0].text;
+    document.getElementById("wishButton").innerText = "Next wish →";
+
+    document.querySelectorAll("#progress span").forEach((dot, i) => {
+        dot.classList.toggle("done", i === 0);
+    });
+
+    document.getElementById("confetti").innerHTML = "";
+
+    go(1);
+}
+
+</script>
+
+</body>
+</html>
+
+
